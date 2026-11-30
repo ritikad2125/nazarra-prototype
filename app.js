@@ -23,6 +23,7 @@ function removeItem(i){cart[i].stock++;cart.splice(i,1);renderProducts();renderC
 function confirmOrder(){go('confirmed')}
 function filterProducts(category){productFilter=category;renderProducts();document.getElementById('drops').scrollIntoView({behavior:'smooth'})}
 function showSellerPanel(){go('seller')}
+function startPartnerPlan(){showToast('₹99/month plan selected — connect payments before collecting fees')}
 function saveProduct(event){event.preventDefault();const name=document.getElementById('new-name').value.trim(),brand=document.getElementById('new-brand').value.trim(),price=Number(document.getElementById('new-price').value),stock=Number(document.getElementById('new-stock').value),category=document.getElementById('new-category').value,image=document.getElementById('new-image').value.trim()||'https://images.unsplash.com/photo-1604176424472-17cd740f74e3?auto=format&fit=crop&w=700&q=85';products.unshift({name,brand,price,stock,category,tag:'New Drop',image,city:'India'});productFilter='All';renderProducts();go('discover');showToast('Product added to your demo shop')}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
 document.querySelectorAll('.payment').forEach(x=>x.onclick=()=>{document.querySelectorAll('.payment').forEach(y=>y.classList.remove('selected'));x.classList.add('selected')});

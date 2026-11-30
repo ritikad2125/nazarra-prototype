@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C83E2B" />
+  <meta name="description" content="Nazarra — a mobile marketplace for India's independent makers." />
+  <title>Nazarra — Indian makers, no DMs</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-shell">
+    <div class="paper-pattern"></div>
+    <section id="discover" class="screen active">
+      <header class="topbar">
+        <div class="wordmark">nazar<span>ra</span><i>✦</i></div>
+        <button class="icon-button" aria-label="Saved items" onclick="showToast('Saved pieces are waiting for you')">♡</button>
+      </header>
+      <label class="search"><span>⌕</span><input placeholder="Search IG brands, crafts, cities..." /></label>
+      <div class="pills" aria-label="Categories">
+        <button class="pill selected">All India</button><button class="pill">IG Drops</button><button class="pill">Jaipur Craft</button><button class="pill">Indie Fashion</button><button class="pill">Footwear</button><button class="pill">Skincare</button>
+      </div>
+      <article class="hero-card">
+        <div class="sun">☼</div><div class="hero-flower">❋</div>
+        <p class="eyebrow">THIS WEEK'S LIVE EDIT</p>
+        <h1>Fresh from<br>Instagram studios</h1>
+        <p>No DMs. No guessing. Just beautiful things.</p>
+        <button class="primary compact" onclick="document.getElementById('drops').scrollIntoView({behavior:'smooth'})">Browse drops <b>→</b></button>
+      </article>
+      <div class="section-title"><h2>Trending Indian & IG brands</h2><button onclick="go('radar')">See all</button></div>
+      <div class="brand-row">
+        <button class="brand-bubble coral" onclick="go('radar')">S<br>U<br>T<br>A</button><button class="brand-bubble ink" onclick="go('radar')">CH<br>AP<br>PE<br>RS</button><button class="brand-bubble yellow" onclick="go('radar')">Aachho</button><button class="brand-bubble teal" onclick="go('radar')">Ghar<br>Soaps</button><button class="brand-bubble coral" onclick="go('radar')">COMET</button><button class="brand-bubble paper" onclick="go('radar')">Amala<br>Earth</button><button class="brand-bubble yellow" onclick="go('radar')">Rose</button><button class="brand-bubble ink" onclick="go('radar')">Idaho</button>
+      </div>
+      <div class="section-title drops-title" id="drops"><h2>Just dropped</h2><span>Curated today</span></div>
+      <div class="product-grid" id="discover-products"></div>
+    </section>
+
+    <section id="radar" class="screen">
+      <header class="screen-header"><button class="back" onclick="go('discover')">←</button><h1>Indie radar</h1><button class="filter" onclick="showToast('Filters: city, category & availability')">⌘</button></header>
+      <p class="intro">The maker-led brands shaping India's new craft culture.</p>
+      <div class="pills compact-pills"><button class="pill selected">All makers</button><button class="pill">Fashion</button><button class="pill">Beauty</button><button class="pill">Home</button></div>
+      <div class="directory" id="directory"></div>
+    </section>
+
+    <section id="product" class="screen">
+      <div class="product-image-wrap"><button class="back photo-back" onclick="go('discover')">←</button><img id="detail-image" alt="Product" /><button class="heart" onclick="showToast('Added to Saved')">♡</button><div class="arch-line"></div></div>
+      <div class="product-detail"><div class="maker-line"><span id="detail-maker">SUTA</span><span class="verified">✓ Verified Indian Maker</span></div><h1 id="detail-title">Handwoven Jamdani Saree</h1><div class="price-line"><strong id="detail-price">₹3,850</strong><span>No-DM Instant Price</span></div><div class="ornament">✦ ─── ❋ ─── ✦</div><p class="label">SELECT SIZE</p><div class="variants"><button class="selected">Free size</button><button>Ready to drape</button></div><div class="story"><span>✦</span><p><b id="detail-city">Made in Mumbai</b><br>Thoughtfully made in small batches, by a studio we love.</p><button>›</button></div></div>
+      <button class="primary sticky" onclick="addToCart()">Add to Multi-Brand Cart <b>→</b></button>
+    </section>
+
+    <section id="cart" class="screen">
+      <header class="screen-header"><button class="back" onclick="go('discover')">←</button><h1>Your cart <small id="cart-count">2 items</small></h1></header>
+      <div class="delivery-note"><span>♧</span><div><b>Combined Indie Delivery</b><br><small>One checkout, shipped by the makers you support.</small></div></div>
+      <div id="cart-items"></div>
+      <div class="promo"><span>✦</span><input value="KALAA10" aria-label="Promo code"/><button onclick="showToast('KALAA10 applied — 10% off')">Apply</button></div>
+      <div class="receipt"><div><span>Subtotal</span><b id="subtotal">₹6,640</b></div><div><span>Delivery</span><b class="free">FREE</b></div><div class="total"><strong>Total</strong><strong id="total">₹5,976</strong></div></div>
+      <button class="primary checkout" onclick="go('checkout')">Proceed to checkout <b>→</b></button>
+    </section>
+
+    <section id="checkout" class="screen">
+      <header class="screen-header"><button class="back" onclick="go('cart')">←</button><h1>Instant checkout</h1></header>
+      <p class="label page-label">DELIVERING TO</p><article class="address"><div class="address-icon">⌂</div><div><b>Ritika Dhiman</b><p>32, Sunrise Apartments, Indiranagar<br>Bengaluru, Karnataka — <b>560038</b></p></div><button>Edit</button></article>
+      <p class="label page-label">PAYMENT METHOD</p><div class="payments"><button class="payment selected"><span class="upi">UPI</span><span>UPI / GPay / PhonePe</span><i>✓</i></button><button class="payment"><span class="card-icon">▭</span><span>Credit or debit card</span><i></i></button><button class="payment"><span class="cod">₹</span><span>Cash on delivery</span><i></i></button></div>
+      <div class="checkout-total"><span>Order total</span><strong id="checkout-total">₹5,976</strong></div>
+      <button class="primary sticky" onclick="confirmOrder()">Place order <b>→</b></button>
+    </section>
+
+    <section id="confirmed" class="screen confirmation">
+      <div class="confirm-frame"><div class="lotus l1">❋</div><div class="lotus l2">❋</div><div class="lotus l3">❋</div><div class="lotus l4">❋</div><div class="check">✓</div><p class="eyebrow">ORDER #NZR-24081</p><h1>Order<br>confirmed!</h1><p>You're supporting <b>2 Indian makers</b><br>with this order. Thank you.</p><div class="ornament">✦ ─── ☼ ─── ✦</div><article><span>Estimated delivery</span><b>Thu, 14 March</b></article></div>
+      <button class="primary confirmation-button" onclick="go('discover')">Back to discover <b>→</b></button>
+    </section>
+
+    <nav class="bottom-nav"><button data-target="discover" class="nav-active" onclick="go('discover')"><i>⌂</i><span>Discover</span></button><button data-target="radar" onclick="go('radar')"><i>♧</i><span>IG Brands</span></button><button onclick="showToast('Your Saved collection is empty')"><i>♡</i><span>Saved</span></button><button data-target="cart" class="cart-nav" onclick="go('cart')"><i>♙</i><em id="nav-count">2</em><span>Cart</span></button></nav>
+  </main>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));</script>
+</body>
+</html>

@@ -25,6 +25,9 @@
       <div class="pills" aria-label="Categories">
         <button class="pill selected">All India</button><button class="pill">IG Drops</button><button class="pill">Jaipur Craft</button><button class="pill">Indie Fashion</button><button class="pill">Footwear</button><button class="pill">Skincare</button>
       </div>
+      <section class="shop-categories" aria-label="Shop by category">
+        <button onclick="filterProducts('Fashion')"><span>🧵</span>Fashion</button><button onclick="filterProducts('Footwear')"><span>👞</span>Footwear</button><button onclick="filterProducts('Beauty')"><span>✿</span>Beauty</button><button onclick="filterProducts('Home')"><span>⌂</span>Home</button><button onclick="filterProducts('All')"><span>✦</span>All drops</button>
+      </section>
       <article class="hero-card">
         <div class="sun">☼</div><div class="hero-flower">❋</div>
         <p class="eyebrow">THIS WEEK'S LIVE EDIT</p>
@@ -37,6 +40,7 @@
         <button class="brand-bubble coral" onclick="go('radar')">S<br>U<br>T<br>A</button><button class="brand-bubble ink" onclick="go('radar')">CH<br>AP<br>PE<br>RS</button><button class="brand-bubble yellow" onclick="go('radar')">Aachho</button><button class="brand-bubble teal" onclick="go('radar')">Ghar<br>Soaps</button><button class="brand-bubble coral" onclick="go('radar')">COMET</button><button class="brand-bubble paper" onclick="go('radar')">Amala<br>Earth</button><button class="brand-bubble yellow" onclick="go('radar')">Rose</button><button class="brand-bubble ink" onclick="go('radar')">Idaho</button>
       </div>
       <div class="section-title drops-title" id="drops"><h2>Just dropped</h2><span>Curated today</span></div>
+      <div class="shop-tools"><span id="product-status">12 products available</span><button onclick="showSellerPanel()">+ Add a product</button></div>
       <div class="product-grid" id="discover-products"></div>
     </section>
 
@@ -60,6 +64,19 @@
       <div class="promo"><span>✦</span><input value="KALAA10" aria-label="Promo code"/><button onclick="showToast('KALAA10 applied — 10% off')">Apply</button></div>
       <div class="receipt"><div><span>Subtotal</span><b id="subtotal">₹6,640</b></div><div><span>Delivery</span><b class="free">FREE</b></div><div class="total"><strong>Total</strong><strong id="total">₹5,976</strong></div></div>
       <button class="primary checkout" onclick="go('checkout')">Proceed to checkout <b>→</b></button>
+    </section>
+
+    <section id="seller" class="screen">
+      <header class="screen-header"><button class="back" onclick="go('discover')">←</button><h1>Add a product</h1></header>
+      <p class="intro">Add a product to this demo shop. It will appear on Discover with its price and live stock.</p>
+      <form class="seller-form" onsubmit="saveProduct(event)">
+        <label>Product name<input id="new-name" required placeholder="e.g. Hand blockprint kurta"></label>
+        <label>Maker / brand<input id="new-brand" required placeholder="e.g. Studio Meher"></label>
+        <div class="form-row"><label>Price in ₹<input id="new-price" type="number" min="1" required placeholder="1499"></label><label>Stock left<input id="new-stock" type="number" min="1" required placeholder="10"></label></div>
+        <label>Category<select id="new-category"><option>Fashion</option><option>Footwear</option><option>Beauty</option><option>Home</option></select></label>
+        <label>Image link (optional)<input id="new-image" type="url" placeholder="https://..."></label>
+        <button class="primary seller-submit" type="submit">Add to Nazarra <b>→</b></button>
+      </form>
     </section>
 
     <section id="checkout" class="screen">

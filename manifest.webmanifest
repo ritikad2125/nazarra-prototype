@@ -1,0 +1,10 @@
+{
+  "name": "Nazarra — Indian Makers",
+  "short_name": "Nazarra",
+  "description": "Discover independent Indian makers without the DMs.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#C83E2B",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

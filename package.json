@@ -1,0 +1,19 @@
+{
+  "name": "nazarra-prototype",
+  "version": "1.0.0",
+  "description": "A mobile marketplace for India's independent makers",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "marketplace",
+    "pwa",
+    "indie"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
